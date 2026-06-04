@@ -68,7 +68,7 @@ if ~isfield(params, 'sh_type')
 end
 if ~isfield(params, 'sh_with_weights')
     params.sh_with_weights = true;
-    % params.sh_with_weights = false; % do not use qudrature weights for SH transformations (pseudo-inverse will be used)
+    % params.sh_with_weights = false; % do not use quadrature weights for SH transformations (pseudo-inverse will be used)
 end
 if ~isfield(params, 'half_block_length')
     params.half_block_length = 8192; % in samples, required minimum for XMA
@@ -80,7 +80,7 @@ if ~isfield(params, 'rf_reg_type')
     % params.rf_reg_type = 'hard';
 end
 if ~isfield(params, 'rf_lim_dB')
-    params.rf_lim_dB = 18; % in dB, according to Ambisonics convention
+    params.rf_lim_dB = 18; % in dB, according to Ambisonic convention
 end
 if ~isfield(params, 'rf_len')
     params.rf_len = 4096; % in samples, to be sure that zero-padded filters are well defined (e.g. at SH2)
@@ -261,7 +261,7 @@ if endsWith(params.array_file, '.sofa')
     fs = tmp.Data.SamplingRate;
     array_radius = mean(tmp.ReceiverPosition(:, 3));
     try
-        array_temp = mean(tmp.AirTemperature); % in degrees Celcius
+        array_temp = mean(tmp.AirTemperature); % in degrees Celsius
     catch
         array_temp = [];
     end
@@ -290,7 +290,7 @@ elseif endsWith(params.array_file, '.mat')
     array_signals = double(tmp.irChOne);
     fs = double(tmp.fs);
     array_radius = double(tmp.radius); % in m
-    array_temp = double(tmp.avgAirTemp); % in degrees Celcius
+    array_temp = double(tmp.avgAirTemp); % in degrees Celsius
 
 elseif endsWith(params.array_file, '.wav')
     % [array_signals, fs] = audioread(params.array_file);
@@ -298,9 +298,9 @@ elseif endsWith(params.array_file, '.wav')
     % array_grid_rad = array_grid_rad(:, 1:end - 1);
     % array_grid_rad(2, :) = pi/2; % colatitude in rad
     % array_grid_rad2 = -get_array_grid('SSR', [], true, true).'; % azimuth and colatitude in rad
-    % array_grid_weights = []; % no qudrature weights available (pseudo-inverse will be used)
+    % array_grid_weights = []; % no quadrature weights available (pseudo-inverse will be used)
     % array_radius = []; % in m
-    % array_temp = []; % in degrees Celcius
+    % array_temp = []; % in degrees Celsius
     error('The updated array grid needs to be verified!');
     
 else
@@ -407,12 +407,12 @@ is_spherical = ~is_vertical && ~all(reference_azel_deg(2, :) == 0 ...
 assert(~(is_vertical && is_spherical), 'Something went wrong in detecting reference grid.');
 
 if is_vertical
-    % Translate SH spherical coordinate convention into continous elevation
+    % Translate SH spherical coordinate convention into continuous elevation
     % rotation (azimuth 0 deg, elevation 0deg to -359 deg).
     % For anechoic data this could be skipped here and instead done in the 
-    % plotting functions for a depcition over a 360 degree rotation.
+    % plotting functions for a depiction over a 360 degree rotation.
     % For room data skipping this will result in different ear signals 
-    % i.e., with a sudden orientation swith at +-90 degrees.
+    % i.e., with a sudden orientation switch at +-90 degrees.
     idx = reference_azel_deg(1, :) == 180 | reference_azel_deg(1, :) == -180;
     reference_azel_deg(2, idx) = -reference_azel_deg(2, idx) - 180;
     reference_azel_deg(1, idx) = 0;
@@ -528,7 +528,7 @@ elseif contains(params.eq_type, 'MagLS', 'IgnoreCase', true)
 
     if strcmpi(params.sh_type, 'complex')
         % Apply correction of wrong rotation. Not sure why this is 
-        % neccesary, maybe its a mistake in the (e)MagLS implementation?
+        % necessary, maybe its a mistake in the (e)MagLS implementation?
         hrirs_nm = conj(hrirs_nm);
     end
     fprintf('done.\n');
@@ -609,7 +609,7 @@ if strcmpi(params.array_type, 'XMA')
     fprintf('Loading XMA calibration file "%s" ... ', file_name);
     tmp = load(file_name);
     x_nm = tmp.x_nm;
-    % if size(x_nm, 2) > size(arrayant _signals, 2)
+    % if size(x_nm, 2) > size(array_signals, 2)
     %     warning('received wrong number of input channels, trying to fix ... ');
     %     x_nm = x_nm(:, 1 : size(x_nm, 2) / size(array_signals, 2) : end, :);
     % end
@@ -711,7 +711,7 @@ else
             ['For EMAs, half_block_length has to be larger than %d ', ...
             'because of the radial filters.'], params.rf_len);
         % The EMA function uses Jens' normalization of the radial filters
-        % which is different from the Ambisonics convention
+        % which is different from the Ambisonic convention
         [one_over_b_n_limited, ~] = get_ema_radial_filters(k, array_radius, ...
             params.N, params.rf_lim_dB + db(4*pi), params.rf_reg_type, 2);
     end
@@ -873,10 +873,11 @@ for s = 1 : params.half_block_length : size(array_signals, 1)
     % Nyquist bin
     S_breve(end, :) = real(S_breve(end, :));
 
-    tic; % start measuring execution time
+    t = tic; % start measuring execution time
     output_block = render_sh_coefficients_binaurally_blockwise( ...
         hrtfs_nm, S_breve, double(output_azel_rad(:, :, s)), params.N, params.sh_type);
-    fprintf('in %.0fm %.1fs ... ', mod(toc,3600)/60, mod(toc,60));
+    fprintf('in %.0fm %.1fs ... ', mod(toc(t),3600)/60, mod(toc(t),60));
+    clear t;
 
     % overlap save
     output_signals(s:s+params.half_block_length-1, :, :) = ...
@@ -1079,7 +1080,7 @@ if ~isempty(params.reference_file)
     fprintf('Computing azimuth alignment ... ');
     if params.azim_align
         % calculate frequency range based on potentially relevant (>500 Hz) 
-        % and valid (mirophone array aliasing frequency, <20 kHz) ILD ceues
+        % and valid (microphone array aliasing frequency, <20 kHz) ILD cues
         azim_align_freq_rng = [500, min([20e3, freq_SMA_alias])];
         [azim_min_shift, azim_min_shift_ind, azim_specs_diff, azim_specs_diff_mean] = ...
             compute_azim_alignment(double(reference_azel_deg), reference_IRs, ...
@@ -1407,7 +1408,7 @@ if DO_PLOT
     clear fig tl file_name;
     fprintf('done.\n');
 
-    %% generate spetral plot
+    %% generate spectral plot
     fprintf('Generating plot "%s" ... ', fig_name);
     if params.plot_fig_size
         fig = AKf(params.plot_fig_size(1), params.plot_fig_size(2));

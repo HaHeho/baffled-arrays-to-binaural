@@ -27,7 +27,7 @@
 % $ git clone https://github.com/polarch/Spherical-Harmonic-Transform.git
 % 
 % requires data from
-% ﻿https://doi.org/10.5281/zenodo.8206571
+% https://doi.org/10.5281/zenodo.8206571
 % 
 % -------------------------------------------------------------------------
 %
@@ -338,7 +338,7 @@ fprintf('Computing diffuse-field compensation filter ... ');
 % computing spectral RMS in SH domainuitt
 hrir_dffEQ_avg_all = compute_spectral_average_SH_IRs(hrir_adj_sh);
 % TODO: Decide if inverse filter design should be done more sophisticated, 
-% e.g. ﻿Kirkeby and Nelson least-mean-square regularisation, ﻿with in-band and 
+% e.g. Kirkeby and Nelson least-mean-square regularisation, with in-band and
 % out-band regularisation of 25 dB and 5 dB
 [hrir_dffEQ_comp_min, hrir_dffEQ_comp_lin] = ...
     compute_and_plot_compensation_filter([plot_file, '_filter_diffuse'], ...

@@ -14,7 +14,7 @@
 %
 % -------------------------------------------------------------------------
 %
-% Hannes Helmholz 14.05.2024
+% Hannes Helmholz 18.10.2024
 %
 % -------------------------------------------------------------------------
 clear; clc; close all;
@@ -22,20 +22,26 @@ clear; clc; close all;
 addpath(genpath('dependencies'));
 
 %% configuration
-data_files = 'resources/BRIR_rendered/Kemar_HRTF_sofa_N44_adjusted/*SSR.wav';
-% data_files = 'resources/BRIR_rendered/Kemar_HRTF_sofa_N44_adjusted/Simulation_*SSR.wav';
-% data_files = 'resources/BRIR_rendered/Kemar_HRTF_sofa_N44_adjusted/Anechoic_*SSR.wav';
-% data_files = 'resources/BRIR_rendered/Kemar_HRTF_sofa_N44_adjusted/LabWet_*SSR.wav';
+data_files = 'resources/BRIR_rendered/Kemar_HRTF_sofa_N44_adjusted/Hall_*SSR.wav';
+data_files = 'resources/BRIR_rendered/Kemar_HRTF_sofa_N44_adjusted/LabWet_*SSR.wav';
+excluded_files = {
+    'EMA25', 'EMA89', 'TD314', ... % higher-order SMAs and EMAs
+    'EMA*_SH29_SSR', 'EMA*_SH44_SSR', ... % unequalized EMAs
+    'TD14_*_SH29_SSR', 'TD14_*_SH44_SSR', ... % unequalized SMAs
+    'TD146_*_SH29_SSR', 'TD146_*_SH44_SSR', ... % unequalized SMAs
+    'XMA*_SrcEar_SSR' % unequalized XMAs
+};
 
 edc_plot_dr = 40; % in dB
 
 %%
 tic; % start measuring execution time
 
+if ~exist('excluded_files', 'var'); excluded_files = {}; end
+
 fprintf('Parsing files ... in "%s" ... ', data_files);
 SOFAstart;
-files = dir(data_files);
-files = files(~ismember({files.name}, {'.', '..', '.DS_Store'}));
+files = get_files('', data_files, excluded_files);
 files = natsortfiles(files);
 fprintf('found %d files ... ', length(files));
 current_file = fileparts(mfilename('fullpath'));
@@ -52,7 +58,10 @@ for f = 1 : length(files)
     if endsWith(file, '.wav')
         [tmp, fs] = audioread(file);
         tmp = unstack_SSR_BRIRs(tmp);
-
+        
+        files(f).length = size(tmp, 1) / fs;
+        
+        % determine measures for each ear
         files(f).etc_front = squeeze(db(abs(tmp(:, 1, :)))); % in dB
         files(f).edc_front = squeeze(AKedc(tmp(:, 1, :))); % in dB
         files(f).edc_all = squeeze(max(AKedc(tmp), [], 2)); % in dB
@@ -150,6 +159,12 @@ end; clear h h_etc h_all h_front;
 
 clear fig_name fig tl ax;
 fprintf('done.\n');
+fprintf('\n');
+
+%%
+% report length stats
+fprintf("BRIR length: min=%.2fs, max=%.2fs, mean=%.2fs, median=%.2fs\n", ...
+     min([files.length]), max([files.length]), mean([files.length]), median([files.length]));
 fprintf('\n');
 
 %%
