@@ -1,7 +1,27 @@
 # Binaural Rendering of Baffled Microphone Arrays
 This repository contains MATLAB code for the binaural rendering of spherical microphone arrays (**SMA**s), equatorial microphone arrays (**EMA**s), and non-spherical microphone arrays (**XMA**s).
 
-This version of the code (release [**v2024.JAES**](https://github.com/HaHeho/baffled-arrays-to-binaural/releases/tag/v2024.JAES)) was utilized in the manuscript
+> [!NOTE]  
+> TODO: The release tag **v2026.I3DA** will be replaced once the final manuscript link and citation are available.
+
+This version of the code (release [**v2026.I3DA**](https://github.com/HaHeho/baffled-arrays-to-binaural/releases/tag/v2026.I3DA)) was utilized in the manuscript
+> H. Helmholz, J. Crukley, and J. Ahrens, “Perceived Quality of Binaural Rendering From Baffled Microphone Arrays Evaluated Without an Explicit Reference, Part 2,” in International Conference on Immersive and 3D Audio (I3DA), Venice, Italy: IEEE, 2026, pp. 1–11.
+> <br>
+> [[TODO_pdf]](TODO_PDF)
+> [[audio examples]](https://www.ta.chalmers.se/research/audio-technology-group/audio-examples/i3da-2026a/)
+> [[data]](https://doi.org/10.5281/zenodo.8206570)
+> [[experiment resources]](https://doi.org/10.5281/zenodo.13899069)
+* [README](https://github.com/HaHeho/baffled-arrays-to-binaural/tree/v2026.I3DA)
+* [Download](https://github.com/HaHeho/baffled-arrays-to-binaural/releases/tag/v2026.I3DA)
+* <details>
+  <summary>Clone</summary>
+  
+  ```
+  git clone --recurse-submodules https://github.com/HaHeho/baffled-arrays-to-binaural.git --branch v2026.I3DA
+  ```
+</details>
+
+An older version of the code (release [**v2024.JAES**](https://github.com/HaHeho/baffled-arrays-to-binaural/releases/tag/v2024.JAES)) was utilized in the manuscript
 > H. Helmholz, J. Crukley, S. v. Amengual Garí, Z. Ben-Hur, and J. Ahrens, “Perceived Quality of Binaural Rendering From Baffled Microphone Arrays Evaluated Without an Explicit Reference,” Journal of the Audio Engineering Society, vol. 72, no. 10, pp. 691–704, 2024, doi: 10.17743/jaes.2022.0164.
 > <br>
 > [[pdf]](https://aes2.org/e-lib/download.cfm/pg691.pdf?ID=22772)
