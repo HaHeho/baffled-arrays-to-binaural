@@ -2,14 +2,14 @@ function [ir_min, ir_lin, ir_inv_min, ir_inv_lin] = ...
     compute_and_plot_compensation_filter(fig_name, irs, fs, target_len, ...
     comp_freq_rng, comp_frac_sm)
 
-    global DO_EXPORT_PLOT
+    global DO_EXPORT_PLOT;
 
     if nargin < 6; comp_frac_sm = 24; end % in fractional octaves
     if nargin < 5 || isempty(comp_freq_rng); comp_freq_rng = [0, fs/2]; end % in Hz
 
-%     LF_EXT_FREQS = [0, 130]; % in Hz
+    % LF_EXT_FREQS = [0, 130]; % in Hz
     LF_EXT_FREQS = []; % no low-frequency extension
-%     RES_WIN_LEN = 0; % in samples
+    % RES_WIN_LEN = 0; % in samples
     RES_WIN_LEN = 16; % in samples
     MAG_DR = [-20, 20]; % in dB
     ETC_DR = 100; % in dB
@@ -46,7 +46,7 @@ function [ir_min, ir_lin, ir_inv_min, ir_inv_lin] = ...
 
     if isempty(LF_EXT_FREQS)
         % adjust DC bin
-        % spec_ip(1, :) = 1; % does not work well since amplitde is adjusted afterwards
+        % spec_ip(1, :) = 1; % does not work well since amplitude is adjusted afterwards
         spec_ip(1, :) = abs(spec_ip(2, :));
     else
         % low-frequency extension
@@ -199,15 +199,15 @@ function ir = get_padded_IR(spec, is_even)
         spec = abs(spec);
     end
 
-%     % get IR from single-sided spectrum
-%     ir = ifft(AKsingle2bothSidedSpectrum(spec, is_even));
-% 
-%     % make linear phase (approximately)
-%     ir = circshift(ir, round(size(ir, 1) / 2), 1);
-%     
-%     % zero-pad
-%     assert(size(ir, 1) <= IR_LEN);
-%     ir(end:IR_LEN, :) = 0;
+    % % get IR from single-sided spectrum
+    % ir = ifft(AKsingle2bothSidedSpectrum(spec, is_even));
+    % 
+    % % make linear phase (approximately)
+    % ir = circshift(ir, round(size(ir, 1) / 2), 1);
+    % 
+    % % zero-pad
+    % assert(size(ir, 1) <= IR_LEN);
+    % ir(end:IR_LEN, :) = 0;
 
     % interpolate to target length
     freqs = linspace(0, 1, size(spec, 1));

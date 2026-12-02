@@ -25,9 +25,9 @@ function [grid, grid_weigths] = get_array_grid(type, order, is_rad, is_col)
         grid_weigths = grid_cart.w;
 
     elseif strcmpi(type, 'tDesign')
-%         % from Spherical-Harmonic-Transform toolbox
-%         % (not identical to pyfar)
-%         [~, grid] = getTdesign(order * 2); % in rad
+        % % from Spherical-Harmonic-Transform toolbox
+        % % (not identical to pyfar)
+        % [~, grid] = getTdesign(order * 2); % in rad
 
         % identical to pyfar as used for the SMA measurements
         % https://github.com/pyfar/pyfar/blob/41478c9192333d2febb33ab548b43494dbd2a887/pyfar/samplings/samplings.py#L1032

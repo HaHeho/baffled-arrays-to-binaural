@@ -23,7 +23,7 @@ function plot_spec_compare(lgd_str, ...
             || n_data ~= length(spec_all_array)
         error('Mismatch in provided cell sizes.');
     end
-    if length(fs_vec) == 1
+    if isscalar(fs_vec)
         fs_vec = repmat(fs_vec, 1, n_data);
     end
 

@@ -15,7 +15,7 @@ function plot_spec_compare_percentiles(lgd_str, lgd_title_str, ...
     if n_data ~= length(irs_fro_array) || n_data ~= length(spec_hor_perc_array)
         error('Mismatch in provided cell sizes.');
     end
-    if length(fs_vec) == 1
+    if isscalar(fs_vec)
         fs_vec = repmat(fs_vec, 1, n_data);
     end
 
@@ -41,13 +41,13 @@ function plot_spec_compare_percentiles(lgd_str, lgd_title_str, ...
             norm_lvl(d) = mean(spec_fro_array{d}(norm_freqs, :), 'all');
             spec_fro_array{d} = spec_fro_array{d} - norm_lvl(d);
 
-%             norm_lvl(d) = mean(spec_hor_perc_array{d}(norm_freqs, 1), 'all'); % based on median
-%             spec_hor_perc_array{d} = spec_hor_perc_array{d} - norm_lvl(d);
+            % norm_lvl(d) = mean(spec_hor_perc_array{d}(norm_freqs, 1), 'all'); % based on median
+            % spec_hor_perc_array{d} = spec_hor_perc_array{d} - norm_lvl(d);
         end
     end
     
-%     % adjust shown minimum frequency
-%     norm_freq_rng(1) = max([norm_freq_rng(1), min(cellfun(@(x) x(2), freqs_array))]);
+    % % adjust shown minimum frequency
+    % norm_freq_rng(1) = max([norm_freq_rng(1), min(cellfun(@(x) x(2), freqs_array))]);
 
     tl = tiledlayout(2, 2, 'TileSpacing', 'tight', 'Padding', 'tight');
     drawnow();
@@ -106,7 +106,7 @@ function plot_spec_compare_percentiles(lgd_str, lgd_title_str, ...
         hold on;
     end
 
-%     xlim([norm_freq_rng(1), freqs_array{end}(end)]);
+    % xlim([norm_freq_rng(1), freqs_array{end}(end)]);
     xlim(plot_freq_rng);
     data_y_lim = ceil(data_y_lim / 5) * 5;
     ylim([data_y_lim - plot_mag_dr, data_y_lim]);

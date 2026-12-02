@@ -5,7 +5,7 @@ function [hrtfs, hrtfs_nm] = render_sh_coefficients_binaurally( ...
     if nargin < 5; sphharm_type = 'complex'; end
 
     WEIGHTS_FILE = 'VSA_2702_leb_grid.mat';
-%     WEIGHTS_FILE = ''; % do not use weights
+    % WEIGHTS_FILE = ''; % do not use weights
 
     block_length = (size(S_breve, 1) - 1) * 2;
     
@@ -22,7 +22,7 @@ function [hrtfs, hrtfs_nm] = render_sh_coefficients_binaurally( ...
 
     hrtfs_nm = [];
     if is_with_weigths && isfile(hrir_coeffs_withWeights_file)
-        fprintf('Loading pre-comuputed SH HRIRs file "%s" ... ', hrir_coeffs_withWeights_file);
+        fprintf('Loading pre-computed SH HRIRs file "%s" ... ', hrir_coeffs_withWeights_file);
         hrtfs_data = load(hrir_coeffs_withWeights_file);
         hrtfs_nm = hrtfs_data.hrtfs_nm;
         if size(hrtfs_nm, 2) < (N+1)^2 ...
@@ -37,7 +37,7 @@ function [hrtfs, hrtfs_nm] = render_sh_coefficients_binaurally( ...
         fprintf('done.\n');
     end
     if isempty(hrtfs_nm) && isfile(hrir_coeffs_noWeights_file)
-        fprintf('Loading pre-comuputed SH HRIRs file "%s" ... ', hrir_coeffs_noWeights_file);
+        fprintf('Loading pre-computed SH HRIRs file "%s" ... ', hrir_coeffs_noWeights_file);
         hrtfs_data = load(hrir_coeffs_noWeights_file);
         hrtfs_nm = hrtfs_data.hrtfs_nm;
         fprintf('done.\n');

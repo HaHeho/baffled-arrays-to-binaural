@@ -6,7 +6,7 @@ function export_SSR_BRIRs(out_file, sig, fs, ...
     if nargin < 4 || isempty(az); az = 0 : 359; end % in deg
 
     WAV_BIT_DEPTH = 32;
-%     WAV_BIT_DEPTH = 16;
+    % WAV_BIT_DEPTH = 16;
 
     % expects signals with the size [samples, 360, 2]
     assert(size(sig, 2) == 360, 'Invalid data size (%d) provided.', size(sig, 2));
@@ -16,11 +16,11 @@ function export_SSR_BRIRs(out_file, sig, fs, ...
         % Split off azimuth if elevation data is given as well
         % (discard elevation, since the azimuth data is all 0 and will not
         % be sorted)
-%         el = az(2, :); 
+        % el = az(2, :); 
         az = az(1, :);
     end
 
-    % rearange data to desired range
+    % rearrange data to desired range
     az = nav2sph(az);
     [~, idx] = sort(az);
     sig = sig(:, idx, :);

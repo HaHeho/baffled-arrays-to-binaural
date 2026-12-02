@@ -19,12 +19,12 @@ function plot_ETC_azims_IRs(az, times, irs, ...
     else
         % Split off azimuth if elevation data is given as well
         el = az(2, :);
-%         az = az(1, :);
+        % az = az(1, :);
         az = -az(1, :); % transform azimuth into yaw
         is_az = all(el == 0 | el == 180 | el == -180);
     end
 
-    % rearange data so there is no plotting artefacts
+    % rearrange data so there is no plotting artifacts
     if is_az
         [az, idx] = sort(az);
     else
@@ -56,7 +56,7 @@ function plot_ETC_azims_IRs(az, times, irs, ...
 
     ax = gca;
     if is_az
-        % % this shows some strange artefacts when using interpolation i.e.,
+        % % this shows some strange artifacts when using interpolation i.e.,
         % % values below the set color range of the plot become visible
         % surface(az, times, etc, 'EdgeColor', 'None', 'FaceColor', 'Interp');
         surface(az, times, etc, 'EdgeColor', 'None', 'FaceColor', 'Flat');
@@ -88,7 +88,7 @@ function plot_ETC_azims_IRs(az, times, irs, ...
     grid off;
     box on;
     axis tight;
-    caxis(ax, ETC_DR);
+    clim(ax, ETC_DR);
     
     if is_az
         xlabel('Head yaw rotation in degree');

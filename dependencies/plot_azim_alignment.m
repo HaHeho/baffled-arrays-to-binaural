@@ -12,11 +12,11 @@ function plot_azim_alignment(az, min_shift, min_shift_ind, ...
 
     if ~isvector(az)
         % Split off azimuth if elevation data is given as well
-%         el = az(2, :);
+        % el = az(2, :);
         az = az(1, :);
     end
 
-    % rearange data so there is no plotting artefacts
+    % rearrange data so there is no plotting artifacts
     [az, az_idx] = sort(az);
     specs_diff = specs_diff(:, az_idx, :);
     specs_diff_mean = specs_diff_mean(az_idx, :);
@@ -32,9 +32,9 @@ function plot_azim_alignment(az, min_shift, min_shift_ind, ...
     specs_diff_mean = db(abs(specs_diff_mean));
     specs_diff_lim = db(abs(specs_diff));
     specs_diff_lim(isinf(-specs_diff_lim)) = nan; % replace -Inf
-%     specs_diff_lim = [ ...
-%         ceil(min(specs_diff_lim, [], 'all', 'omitnan') / 5) * 5, ...
-%         ceil(max(specs_diff_lim, [], 'all', 'omitnan') / 5) * 5];
+    % specs_diff_lim = [ ...
+    %     ceil(min(specs_diff_lim, [], 'all', 'omitnan') / 5) * 5, ...
+    %     ceil(max(specs_diff_lim, [], 'all', 'omitnan') / 5) * 5];
     specs_diff_lim = [ ...
         ceil(min(specs_diff_lim, [], 'all', 'omitnan')), ...
         floor(max(specs_diff_lim, [], 'all', 'omitnan'))];
@@ -59,7 +59,7 @@ function plot_azim_alignment(az, min_shift, min_shift_ind, ...
         else
             yticklabels(ax, ''); ylabel(ax, '');
         end
-        caxis(ax, specs_diff_lim);
+        clim(ax, specs_diff_lim);
         grid off;
         drawnow;
     end

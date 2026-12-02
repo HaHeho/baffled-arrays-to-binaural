@@ -520,7 +520,7 @@ elseif contains(params.eq_type, 'MagLS', 'IgnoreCase', true)
                     array_radius, array_grid_rad(1, :).', array_grid_rad(2, :).', ...
                     params.N, fs, params.eq_magls_len, params.sh_type, @getSH_AmbiEnc);
             else
-                error('Unkown equalization type "%s".', params.eq_type);
+                error('Unknown equalization type "%s".', params.eq_type);
             end
         end
     end
@@ -594,7 +594,7 @@ elseif contains(params.eq_type, 'MagLS', 'IgnoreCase', true)
     end
     clear hrir hrirs_nm;
 else
-    error('Unkown equalization type "%s".', params.eq_type);
+    error('Unknown equalization type "%s".', params.eq_type);
 end
 
 %% load XMA filters
@@ -1510,7 +1510,7 @@ if DO_PLOT
         colormap(AKcolormaps('RdBu', 128, true));
         drawnow;
     
-        title_str = 'Spectal difference';
+        title_str = 'Spectral difference';
         if params.plot_frac_sm
             title_str = sprintf('%s   (1/%d oct. smoothing)', title_str, params.plot_frac_sm);
         end
@@ -1578,7 +1578,7 @@ if DO_PLOT
         colormap(AKcolormaps('RdBu', 128, true));
         drawnow;
     
-        title_str = 'Weighted spectal difference';
+        title_str = 'Weighted spectral difference';
         if params.plot_frac_sm
             title_str = sprintf('%s   (1/%d oct. smoothing)', title_str, params.plot_frac_sm);
         end
@@ -1679,8 +1679,8 @@ function assertAllClose(x1, x2, norm_tol, spec_tol_dB) %#ok<DEFNU>
         elseif spec_diff_dB < spec_tol_dB
             fprintf('sample and %.3f dB max. spec. difference ... ', spec_diff_dB);
         else
-            error(['Maximum spectral mismatch of %.3f dB (greater than %.3f dB tolarance) ', ...
-                'and normalized absolute sample mismatch of %.3g (greater than %.3g tolarance).'], ...
+            error(['Maximum spectral mismatch of %.3f dB (greater than %.3f dB tolerance) ', ...
+                'and normalized absolute sample mismatch of %.3g (greater than %.3g tolerance).'], ...
                 spec_diff_dB, spec_tol_dB, norm_diff, norm_tol);
         end
     end

@@ -6,9 +6,9 @@ function [min_shift, min_shift_ind, specs_diff, specs_diff_mean] = ...
     
     if ~isvector(az)
         % Split off azimuth if elevation data is given as well
-%         el = az(2, :);
+        % el = az(2, :);
         az = az(1, :);
-%         az = -az(1, :); % transform azimuth into yaw, since it will be reversed in `plot_spec_azims()`
+        % az = -az(1, :); % transform azimuth into yaw, since it will be reversed in `plot_spec_azims()`
     end
 
     % zero-pad data so the spectral error can be computed
@@ -17,25 +17,25 @@ function [min_shift, min_shift_ind, specs_diff, specs_diff_mean] = ...
     irs_ref(end+1:ir_len, :, :) = 0;
     assert(all(size(irs) == size(irs_ref)));
 
-%     % rearange data so there is no plotting artefacts
-%     [az, az_idx] = sort(az);
-%     irs = irs(:, az_idx, :);
-%     irs_ref = irs_ref(:, az_idx, :);
-
-%     % compute onsets in time domian (this can be used for comparison /
-%     % validation of the aligment by spectral difference)
-%     for e = 1 : size(irs, 3)
-%         irs_onset(:, e) = AKonsetDetect(irs(:, :, e), 10, -6, 'rel', [2e3, fs]);
-%         irs_ref_onset(:, e) = AKonsetDetect(irs_ref(:, :, e), 10, -6, 'rel', [2e3, fs]);
-%     end
-%     irs_onset = irs_onset - mean(irs_onset, 'all') + mean(irs_ref_onset, 'all');
-%     AKf;
-%     plot(irs_ref_onset, 'LineWidth', 2);
-%     hold on;
-%     plot(irs_onset, 'LineWidth', 2);
-%     legend({'ref L', 'ref R', 'L', 'R'});
-%     axis tight;
-%     grid on;
+    % % rearrange data so there is no plotting artifacts
+    % [az, az_idx] = sort(az);
+    % irs = irs(:, az_idx, :);
+    % irs_ref = irs_ref(:, az_idx, :);
+    % 
+    % % compute onsets in time domain (this can be used for comparison /
+    % % validation of the alignment by spectral difference)
+    % for e = 1 : size(irs, 3)
+    %     irs_onset(:, e) = AKonsetDetect(irs(:, :, e), 10, -6, 'rel', [2e3, fs]);
+    %     irs_ref_onset(:, e) = AKonsetDetect(irs_ref(:, :, e), 10, -6, 'rel', [2e3, fs]);
+    % end
+    % irs_onset = irs_onset - mean(irs_onset, 'all') + mean(irs_ref_onset, 'all');
+    % AKf;
+    % plot(irs_ref_onset, 'LineWidth', 2);
+    % hold on;
+    % plot(irs_onset, 'LineWidth', 2);
+    % legend({'ref L', 'ref R', 'L', 'R'});
+    % axis tight;
+    % grid on;
 
     % calculate spectra
     specs = AKboth2singleSidedSpectrum(fft(irs));
@@ -55,12 +55,12 @@ function [min_shift, min_shift_ind, specs_diff, specs_diff_mean] = ...
     freqs_weight = [0; log10(freqs(end))-log10(freqs(2:end))];
     freqs_weight = freqs_weight / max(freqs_weight);
 
-%     % logarithmic weights from 1 to 0 in specified frequency range
-%     freqs_bins = [find(freqs_bin, 1, 'first'), find(freqs_bin, 1, 'last')];
-%     freqs_weight = [zeros(freqs_bins(1), 1); ...
-%         log10(freqs(freqs_bins(2)))-log10(freqs(freqs_bins(1):freqs_bins(2))); ...
-%         zeros(length(freqs) - freqs_bins(2) - 1, 1)];
-%     freqs_weight = freqs_weight / max(freqs_weight);
+    % % logarithmic weights from 1 to 0 in specified frequency range
+    % freqs_bins = [find(freqs_bin, 1, 'first'), find(freqs_bin, 1, 'last')];
+    % freqs_weight = [zeros(freqs_bins(1), 1); ...
+    %     log10(freqs(freqs_bins(2)))-log10(freqs(freqs_bins(1):freqs_bins(2))); ...
+    %     zeros(length(freqs) - freqs_bins(2) - 1, 1)];
+    % freqs_weight = freqs_weight / max(freqs_weight);
 
     % cut frequency bins outside of specified range
     % (for performance reasons)
@@ -78,9 +78,9 @@ function [min_shift, min_shift_ind, specs_diff, specs_diff_mean] = ...
         % compute differences between datasets for all incidence directions
         spec_diff_bin = compute_spectral_difference(specs, specs_ref);
 
-%         % this would be easier to understand but is less performant
-%         specs_rot = circshift(specs, round(az(a)), 2);
-%         spec_diff_bin = compute_spectral_difference(specs_rot, specs_ref);
+        % % this would be easier to understand but is less performant
+        % specs_rot = circshift(specs, round(az(a)), 2);
+        % spec_diff_bin = compute_spectral_difference(specs_rot, specs_ref);
 
         % compute absolute differences
         % (equivalent to: spec_diff = db2mag(abs(db(spec_diff)));)

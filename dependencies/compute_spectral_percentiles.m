@@ -5,12 +5,12 @@ function spec_perc = compute_spectral_percentiles(specs, dims, percentiles)
     
     if ~isreal(specs); specs = abs(specs); end
     
-%     % mean without logarithmic scaling
-%     spec_mean = mean(specs, dims);
-%     % percentiles without logarithmic scaling
-%     spec_perc = prctile(specs, percentiles, dims);
-%     % combine
-%     spec_perc = cat(dims, spec_mean, spec_perc);
+    % % mean without logarithmic scaling
+    % spec_mean = mean(specs, dims);
+    % % percentiles without logarithmic scaling
+    % spec_perc = prctile(specs, percentiles, dims);
+    % % combine
+    % spec_perc = cat(dims, spec_mean, spec_perc);
 
     % percentiles without logarithmic scaling
     spec_perc = prctile(specs, [50; percentiles(:)], dims);

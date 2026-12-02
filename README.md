@@ -65,7 +65,7 @@ Alternatively, download the code and manually add the following additional tools
 * [Ambisonic Encoding toolbox](https://github.com/AppliedAcousticsChalmers/ambisonic-encoding.git) (included in eMagLS)
 * [Array Response Simulator toolbox](https://github.com/polarch/Array-Response-Simulator.git) (included in eMagLS)
 * [Spherical Harmonic Transform Library](https://github.com/polarch/Spherical-Harmonic-Transform.git) (included in eMagLS)
-* [SOFA Toolbox](https://github.com/sofacoustics/SOFAtoolbox.git)
+* [SOFA Toolbox](https://github.com/sofacoustics/SOFAtoolbox.git) (included in AKtools)
 
 ---
 Retrieve the following additional dependencies via the MATLAB Add-Ons menu or from Mathworks File Exchange:

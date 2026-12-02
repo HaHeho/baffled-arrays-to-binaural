@@ -3,7 +3,7 @@
 % set of the published HRTF to lower computation resources for all 
 % binaural renderings without losing spatial resolution.
 % 
-% The HRTFs are circ-shifted so that the signals start with the lowest 
+% The HRTFs are circular-shifted so that the signals start with the lowest 
 % energy sample out of all incidence directions and both ears. The data 
 % is then time-windowed to fade the start and the end of the HRTFs to 
 % further limit artifacts from time discontinuities. The resulting data 
@@ -114,7 +114,7 @@ if endsWith(hrir_ref_file, '.mat')
                 % 0 .. 179, -180 .. -1
                 hrir_ref.azimuth = deg2rad(sph2nav(1 : 360) - 1);
             else
-                error('Azimuth orintations not given.');
+                error('Azimuth orientations not given.');
             end
         end
     end
@@ -150,7 +150,7 @@ if fs_ref ~= fs
 end
 clear fs_ref;
 assert(all(hor_grid(:, 2) == 90), ...
-    'Processing of non-horizontal reference dataset not implmentend yet.');
+    'Processing of non-horizontal reference dataset not implemented yet.');
 % change to "navigational" azimuth grid, since it looks nicer
 hor_grid(:, 1) = sph2nav(hor_grid(:, 1));
 hor_grid(hor_grid == 180) = -180; % for nicer plotting
@@ -269,17 +269,17 @@ fprintf('\n');
 fprintf('Transforming adjusted HRIRs into SHs ... at N=%d ... ', hrir_pub_sh_order);
 for e = 1 : size(hrir_adj_irs, 3) % each ear
     if isempty(hrir_quadWeights)
-        % transformation with Spherical-Harmonic-Transform and without quadrature weigths
+        % transformation with Spherical-Harmonic-Transform and without quadrature weights
         [hrir_adj_sh_SHT, ~] = leastSquaresSHT(hrir_pub_sh_order, ...
             hrir_adj_irs(:, :, e).', deg2rad(hrir_grid), 'real');
     else
-        % transformation with Spherical-Harmonic-Transform and quadrature weigths
+        % transformation with Spherical-Harmonic-Transform and quadrature weights
         [hrir_adj_sh_SHT, ~] = directSHT(hrir_pub_sh_order, ...
             hrir_adj_irs(:, :, e).', deg2rad(hrir_grid), 'real', hrir_quadWeights);
     end
     hrir_adj_sh(:, :, e) = hrir_adj_sh_SHT.'; %#ok<*SAGROW> 
     clear hrir_adj_sh_SHT;
-    % % transform with AKtools and without quadrature weigths
+    % % transform with AKtools and without quadrature weights
     % % (different SH convention to Spherical-Harmonic-Transform)
     % hrir_adj_sh(:, :, e) = AKsht(hrir_adj_irs(:, :, e), ...
     %     false, hrir_grid, hrir_pub_sh_order, 'complex', [], true, 'real').'; %#ok<*SAGROW> 
@@ -335,11 +335,11 @@ fprintf('\n');
 
 %% process diffuse-field compensation 
 fprintf('Computing diffuse-field compensation filter ... ');
-% computing spectral RMS in SH domainuitt
+% computing spectral RMS in SH domain
 hrir_dffEQ_avg_all = compute_spectral_average_SH_IRs(hrir_adj_sh);
 % TODO: Decide if inverse filter design should be done more sophisticated, 
-% e.g. Kirkeby and Nelson least-mean-square regularisation, with in-band and
-% out-band regularisation of 25 dB and 5 dB
+% e.g. Kirkeby and Nelson least-mean-square regularization, with in-band and
+% out-band regularization of 25 dB and 5 dB
 [hrir_dffEQ_comp_min, hrir_dffEQ_comp_lin] = ...
     compute_and_plot_compensation_filter([plot_file, '_filter_diffuse'], ...
     hrir_dffEQ_avg_all, fs, comp_filter_len, comp_filter_dff_freq_rng);
@@ -574,7 +574,7 @@ fprintf('\n');
 fprintf('Transforming all HRIRs into SHs ... at N=%d ... ', hrir_pub_sh_order);
 for e = 1 : size(hrir_adj_irs, 3) % each ear
     % transformation with Spherical-Harmonic-Transform
-    if isempty(hrir_quadWeights) % without quadrature weigths
+    if isempty(hrir_quadWeights) % without quadrature weights
         [hrir_pub_sh_SHT, ~] = leastSquaresSHT(hrir_pub_sh_order, ...
             hrir_pub_irs(:, :, e).', deg2rad(hrir_grid), 'real');
         [hrir_adj_sh_SHT, ~] = leastSquaresSHT(hrir_pub_sh_order, ...
@@ -585,7 +585,7 @@ for e = 1 : size(hrir_adj_irs, 3) % each ear
             hrir_hmcEQ_irs(:, :, e).', deg2rad(hrir_grid), 'real');
         [hrir_refEQ_sh_SHT, ~] = leastSquaresSHT(hrir_pub_sh_order, ...
             hrir_refEQ_irs(:, :, e).', deg2rad(hrir_grid), 'real');
-    else % with quadrature weigths
+    else % with quadrature weights
         [hrir_pub_sh_SHT, ~] = directSHT(hrir_pub_sh_order, ...
             hrir_adj_irs(:, :, e).', deg2rad(hrir_grid), 'real', hrir_quadWeights);
         [hrir_adj_sh_SHT, ~] = directSHT(hrir_pub_sh_order, ...
@@ -603,7 +603,7 @@ for e = 1 : size(hrir_adj_irs, 3) % each ear
     hrir_hmcEQ_sh(:, :, e) = hrir_hmcEQ_sh_SHT.';
     hrir_refEQ_sh(:, :, e) = hrir_refEQ_sh_SHT.';
     clear hrir_pub_sh_SHT hrir_adj_sh_SHT hrir_dffEQ_sh_SHT hrir_hmcEQ_sh_SHT hrir_refEQ_sh_SHT;
-    % % transform with AKtools and without quadrature weigths
+    % % transform with AKtools and without quadrature weights
     % % (different SH convention to Spherical-Harmonic-Transform)
     % hrir_pub_sh(:, :, e) = AKsht(hrir_pub_irs(:, :, e), ...
     %     false, hrir_grid, hrir_pub_sh_order, 'complex', [], true, 'real').';

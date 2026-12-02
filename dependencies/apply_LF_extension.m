@@ -20,7 +20,7 @@ function irs_ext = apply_LF_extension(irs, fs, ...
     end
 
     % apply zero padding for better frequency resolution
-    % (this may help with some direction dependent problems to achive
+    % (this may help with some direction dependent problems to achieve
     % stable amplification at low frequencies)
     irs(end+1:size(irs, 1) * IN_PAD_FACT, :, :) = 0;
 

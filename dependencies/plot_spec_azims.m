@@ -20,14 +20,14 @@ function plot_spec_azims(az, freqs, specs, ...
     else
         % Split off azimuth if elevation data is given as well
         el = az(2, :);
-%         az = az(1, :);
+        % az = az(1, :);
         az = -az(1, :); % transform azimuth into yaw
         is_az = all(el == 0 | el == 180 | el == -180);
     end
 
     % if ~is_az
     %     % If it wasn't done before the rendering:
-    %     % Translate SH spherical coordinate convention into continous elevation
+    %     % Translate SH spherical coordinate convention into continuous elevation
     %     % rotation (azimuth 0 deg, elevation 0deg to -359 deg)
     %     idx = az == 180 | az == -180;
     %     el(idx) = -el(idx) - 180;
@@ -39,7 +39,7 @@ function plot_spec_azims(az, freqs, specs, ...
     %     el = sph2nav(el);
     % end
 
-    % rearange data so there is no plotting artefacts
+    % rearrange data so there is no plotting artifacts
     if is_az
         [az, idx] = sort(az);
     else
@@ -57,8 +57,8 @@ function plot_spec_azims(az, freqs, specs, ...
     end
     spec(isinf(-spec)) = -300; % replace -Inf
 
-    % repeat last element for it to be plotted and shift data labels by half 
-    % a step size for them to be in the center of the surface bar
+    % repeat last element for it to be plotted and shift data labels by
+    % half a step size for them to be in the center of the surface bar
     spec(:, end+1) = spec(:, end);
     if is_az
         md = mean(diff(az));
@@ -112,7 +112,7 @@ function plot_spec_azims(az, freqs, specs, ...
     else
         xlim(y_freq_rng);
     end
-    caxis(ax, c_mag_rng);
+    clim(ax, c_mag_rng);
 
     if is_az
         xlabel('Head yaw rotation in degree');
